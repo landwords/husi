@@ -250,7 +250,7 @@
         <activity
             android:name=".QuickToggleActivity"
             android:excludeFromRecents="true"
-            android:exported="false"
+            android:exported="true"
             android:launchMode="singleTask"
             android:process=":bg"
             android:taskAffinity=""
@@ -384,7 +384,7 @@
 
         <receiver
             android:name=".bg.ServiceCloseReceiver"
-            android:exported="false"
+            android:exported="true"
             android:process=":bg">
             <intent-filter>
                 <action android:name="fr.husi.CLOSE" />

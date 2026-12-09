@@ -21,29 +21,6 @@ android {
         // Keep equal to ANDROID_NDK_VERSION in buildScript/init/version.sh.
         ndkVersion = "30.0.16248370"
     }
-    signingConfigs {
-        create("uofRelease") {
-            val ksPath = System.getenv("UOF_KEYSTORE_PATH")
-            if (!ksPath.isNullOrBlank()) {
-                storeFile = file(ksPath)
-                storePassword = System.getenv("UOF_KEYSTORE_PASS")
-                keyAlias = System.getenv("UOF_KEY_ALIAS")
-                keyPassword = System.getenv("UOF_KEY_PASS")
-            }
-        }
-    }
-    buildTypes {
-        getByName("release") {
-            if (!System.getenv("UOF_KEYSTORE_PATH").isNullOrBlank()) {
-                signingConfig = signingConfigs.getByName("uofRelease")
-            }
-        }
-    }
-    productFlavors.configureEach {
-        if (!System.getenv("UOF_KEYSTORE_PATH").isNullOrBlank()) {
-            signingConfig = signingConfigs.getByName("uofRelease")
-        }
-    }
     // The Bouncy Castle provider, TLS and utility JARs carry the same license.
     packaging.resources.pickFirsts += "META-INF/LICENSE.md"
     dependenciesInfo {

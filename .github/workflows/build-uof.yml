@@ -40,10 +40,8 @@ jobs:
         env:
           UOF_KEYSTORE_BASE64: ${{ secrets.UOF_KEYSTORE_BASE64 }}
         run: |
-          touch local.properties
           if [ -n "$UOF_KEYSTORE_BASE64" ]; then
-            echo "$UOF_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/uof.jks"
-            echo "UOF_KEYSTORE_PATH=$RUNNER_TEMP/uof.jks" >> "$GITHUB_ENV"
+            echo "$UOF_KEYSTORE_BASE64" | base64 -d > release.keystore
           fi
       - name: Build Android libcore
         run: make libcore_android
@@ -53,9 +51,9 @@ jobs:
         run: make aboutlibraries_go aboutlibraries_android
       - name: Build Android app
         env:
-          UOF_KEYSTORE_PASS: ${{ secrets.UOF_KEYSTORE_PASS }}
-          UOF_KEY_ALIAS: ${{ secrets.UOF_KEY_ALIAS }}
-          UOF_KEY_PASS: ${{ secrets.UOF_KEY_PASS }}
+          KEYSTORE_PASS: ${{ secrets.UOF_KEYSTORE_PASS }}
+          ALIAS_NAME: ${{ secrets.UOF_KEY_ALIAS }}
+          ALIAS_PASS: ${{ secrets.UOF_KEY_PASS }}
         run: make apk
       - uses: actions/upload-artifact@v7
         with:

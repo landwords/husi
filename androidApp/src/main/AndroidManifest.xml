@@ -89,7 +89,7 @@
         android:hardwareAccelerated="true"
         android:hasFragileUserData="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="husi-uof"
         android:largeHeap="true"
         android:localeConfig="@xml/locales_config"
         android:networkSecurityConfig="@xml/network_security_config"
@@ -208,7 +208,7 @@
         <activity-alias
             android:name=".ui.LauncherActivityAlias"
             android:exported="true"
-            android:label="@string/app_name"
+            android:label="husi-uof"
             android:targetActivity=".ui.MainActivity">
 
             <intent-filter>
@@ -233,7 +233,7 @@
             android:exported="true"
             android:targetActivity=".ui.MainActivity">
 
-            <intent-filter android:label="@string/app_name">
+            <intent-filter android:label="husi-uof">
                 <action android:name="android.intent.action.PROCESS_TEXT" />
                 <category android:name="android.intent.category.DEFAULT" />
 
@@ -301,7 +301,7 @@
             android:name=".bg.VpnService"
             android:exported="false"
             android:foregroundServiceType="systemExempted"
-            android:label="@string/app_name"
+            android:label="husi-uof"
             android:permission="android.permission.BIND_VPN_SERVICE"
             android:process=":bg"
             tools:ignore="ForegroundServicePermission,VpnServicePolicy">
